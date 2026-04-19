@@ -1,0 +1,20 @@
+# The main pipeline for databricks_demo_project_bundle
+
+resources:
+  pipelines:
+    databricks_demo_project_bundle_etl:
+      name: Bronze_Silver
+      configuration:
+            catalog_name: ${var.catalog}
+      libraries:
+            - glob:
+                  include: ../src/DLT_pipelines/Bronze_Silver/transformations/**
+      schema: silver
+      continuous: false
+      development: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog}
+      serverless: true
+      root_path: ../src/DLT_pipelines/Bronze_Silver
+
